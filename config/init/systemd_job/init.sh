@@ -63,33 +63,3 @@ systemctl list-timers "$unit.timer" --all
 # To view the status of the service jobs -- if it's loaded, active, it's current sub-state, and a description
 systemctl status $unit.timer
 systemctl status $unit.service
-
-# Verify that the files contain the new file content:
-file1=$project_root/systemd_unit_files/svc_jobs/reminder/$unit.service.d/override.conf
-file2=/etc/systemd/system/$unit.service.d/override.conf
-file3=$project_root/systemd_unit_files/svc_jobs/reminder/$unit.service
-file4=/etc/systemd/system/$unit.service
-file5=$project_root/systemd_unit_files/svc_jobs/reminder/$unit.timer
-file6=/etc/systemd/system/$unit.timer
-file7=$project_root/svc_job_scripts/$unit.sh
-file8=$exec_start_cmd
-
-file_index=0
-file_list_len=8
-
-while [ $file_index -lt $file_list_len ]; do
-     ((file_index++))
-     file_a=$(eval echo "\$file$((file_index))")
-     ((file_index++))
-     file_b=$(eval echo "\$file$((file_index))")
-
-    if cmp -s $(eval echo "\$file${file_a}") $(eval echo "\$file${file_b}"); then
-        echo "file diff: false"
-        echo "files: '$file_a' and '$file_b' diff"
-    else
-        diff_output=$(diff -u "$file_a" "$file_b")
-        echo "file diff: true"
-        echo "files: '$file_a' and '$file_b'"
-        echo "diff_output: $diff_output"
-    fi
-done
